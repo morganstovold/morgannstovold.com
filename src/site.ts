@@ -35,6 +35,8 @@ export interface Project {
   year: string;
   /** Leave out for a project that isn't public yet: its card shows "In development" instead of a link. */
   url?: string;
+  /** Shown beside the link, for a site that isn't open to everyone yet. */
+  note?: string;
   image: ImageMetadata;
   summary: string;
   highlights: string[];
@@ -46,9 +48,11 @@ export const projects: Project[] = [
     title: "Rigline",
     kind: "SaaS · ambulance operations",
     year: "2026",
+    url: "https://staging.getrigline.com",
+    note: "In development · invite-only preview",
     image: rigline,
     summary:
-      "Operations software for private ambulance companies, designed around the problems crews hit on shift. One system carries a call from dispatch through charting and review to the hand-off to billing. Scheduling, timecards, rig checks, and reports run today in a development build; dispatch and charting are being tested on made-up patients.",
+      "Operations software for private ambulance companies, designed around the problems crews hit on shift. One system carries a call from dispatch through charting and review to the hand-off to billing. Scheduling, timecards, rig checks, and reports run today on a staging site; dispatch and charting are being tested on made-up patients.",
     highlights: [
       "Charts start from the dispatched call and draft the narrative",
       "Shared tablets unlock with a name and a PIN",
