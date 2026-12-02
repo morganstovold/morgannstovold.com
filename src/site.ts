@@ -3,6 +3,8 @@ import type { ImageMetadata } from "astro";
 import gotPlateLunch from "./assets/work/gotplatelunch.webp";
 import jobWatch from "./assets/work/jobwatch.webp";
 import padilla from "./assets/work/padilla.webp";
+import rigline from "./assets/work/rigline.webp";
+import ringdown from "./assets/work/ringdown.webp";
 import ripple from "./assets/work/ripple.webp";
 
 export const site = {
@@ -31,7 +33,8 @@ export interface Project {
   title: string;
   kind: string;
   year: string;
-  url: string;
+  /** Leave out for a project that isn't public yet: its card shows "In development" instead of a link. */
+  url?: string;
   image: ImageMetadata;
   summary: string;
   highlights: string[];
@@ -40,19 +43,48 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "EMT Job Watch",
-    kind: "Personal tool · job alerts",
+    title: "Rigline",
+    kind: "SaaS · ambulance operations",
     year: "2026",
-    url: "https://jobs.stovold.dev",
+    image: rigline,
+    summary:
+      "Operations software for private ambulance companies, designed around the problems crews hit on shift. One system carries a call from dispatch through charting and review to the hand-off to billing. Scheduling, timecards, rig checks, and reports run today in a development build; dispatch and charting are being tested on made-up patients.",
+    highlights: [
+      "Charts start from the dispatched call and draft the narrative",
+      "Shared tablets unlock with a name and a PIN",
+      "Row-level security keeps each company's data separate",
+    ],
+    stack: ["TypeScript", "Effect", "TanStack Start", "React", "Postgres", "Drizzle"],
+  },
+  {
+    title: "Ringdown",
+    kind: "Web app · EMS training",
+    year: "2026",
+    url: "https://ringdown.morgannstovold.com",
+    image: ringdown,
+    summary:
+      "A 911 call simulator for EMTs. You run the call from dispatch to hospital handoff with AI patients, family, and a partner. Vitals change with time and treatment, findings appear only when you look for them, and the debrief cites the protocol you should have followed.",
+    highlights: [
+      "35 scenarios, with ride-along, solo, and exam modes",
+      "AI plays the people; code decides vitals, doses, and scope",
+      "Graded on California scope and local protocols",
+    ],
+    stack: ["TanStack Start", "Cloudflare Workers", "Durable Objects", "D1", "Claude", "Stripe", "Alchemy"],
+  },
+  {
+    title: "EMT Job Watch",
+    kind: "Web app · job alerts",
+    year: "2026",
+    url: "https://jobs.morgannstovold.com",
     image: jobWatch,
     summary:
-      "Good EMT jobs can close within minutes of posting, so I built a watcher that checks 14 Bay Area job boards every minute and sends a push to my phone and an email the moment a 911 EMT or fire recruit opening goes up.",
+      "Good EMT jobs can close within minutes of posting, so I built a watcher for 30 job boards around the Bay Area and Sacramento. The fastest-moving ones are checked every minute, and anyone can subscribe to get an email or push when a 911 EMT or firefighter recruit opening goes up.",
     highlights: [
-      "14 boards checked every minute",
-      "Push alerts with email fallback",
-      "Hiring emails become timed reminders",
+      "30 sources, the fastest checked every minute",
+      "Free email and push alerts for anyone",
+      "Queued delivery with automatic retries",
     ],
-    stack: ["TypeScript", "Cloudflare Workers", "D1", "Queues", "Workflows", "Alchemy", "Pushover"],
+    stack: ["TypeScript", "Cloudflare Workers", "D1", "Queues", "Alchemy", "Pushover"],
   },
   {
     title: "The Ripple Effect of Life",
