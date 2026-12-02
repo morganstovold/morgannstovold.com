@@ -12,7 +12,7 @@ export const site = {
   title: "Morgan Stovold — Developer & EMT",
   description:
     "Morgan Stovold builds websites, apps, and tools in the Bay Area. Also an EMT, working toward paramedic school.",
-  email: "morgan@stovold.dev",
+  email: "contact@morgannstovold.com",
   location: "Benicia, California",
   region: "Bay Area",
   github: { user: "morganstovold", url: "https://github.com/morganstovold" },
